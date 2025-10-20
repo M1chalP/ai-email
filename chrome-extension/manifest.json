@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AI Email Reply Generator",
+  "version": "1.0.0",
+  "description": "Generate professional email replies using AI directly in Gmail",
+
+  "permissions": [
+    "activeTab"
+  ],
+
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "http://localhost:8080/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
